@@ -1,5 +1,5 @@
 {
-  "release_status": "CANDIDATE_NOT_YET_PUBLISHED_OR_END_TO_END_REPRODUCED",
+  "release_status": "CANDIDATE_HISTORICAL_AGGREGATE_AUDIT_PASS_NEW_REPLAY_PENDING",
   "purpose": "Code-only replication material for retrospective ICU mortality prediction; requires separately credentialed PhysioNet data",
   "code_files": 60,
   "provenance": "Exact scripts copied from the uploaded project archive and separately staged analysis patches; no scientific code edits in this candidate",
@@ -122,6 +122,7 @@
     "docs/CODE_AVAILABILITY_FOR_PAPER.md",
     "docs/DATA_ACCESS.md",
     "docs/PIPELINE.md",
+    "docs/POSTRUN_ACCEPTANCE_20261221.md",
     "docs/PUBLICATION_STATUS_FA.md",
     "docs/SMOKE_TEST_2026-11-23_FA.md",
     "docs/SOFTWARE_LICENSE_DECISION.md",
@@ -190,10 +191,23 @@
     "scripts/stage5c_model_helpers.py",
     "scripts/test_stage8c_synthetic.py",
     "scripts/test_stage8d_synthetic.py",
+    "tools/audit_wave_replay.py",
     "tools/check_intervals.py",
     "tools/smoke_test.py",
     "tools/test_statistical.py",
     "tools/test_temporal.py",
+    "tools/test_wave_replay_gate.py",
     "tools/verify_release.py"
-  ]
+  ],
+  "postrun_acceptance": {
+    "date": "2026-12-21",
+    "historical_aggregate_hashes_checked": 22,
+    "historical_input_locks_per_wave": 41,
+    "contrasts_reconciled": 296,
+    "metric_rows_checked": 92,
+    "postrun_regression": "13/13 PASS on historical authorized aggregate fixtures",
+    "fresh_replay": "AUTHOR_LOG_EXIT_0_AGGREGATE_READBACK_PENDING",
+    "temporal_and_statistical_public_tests": "BLOCKED_MISSING_XGBOOST_DUCKDB",
+    "new_clinical_execution_by_packager": false
+  }
 }

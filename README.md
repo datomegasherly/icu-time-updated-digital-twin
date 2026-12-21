@@ -48,3 +48,16 @@ python -B tools/check_intervals.py PRIVATE_WAVE05_OUT PRIVATE_WAVE06_OUT
 ```
 
 The check covers counts, duplicate keys, finite estimates, ordered bounds and containment of the AUROC estimate within its adjusted interval. It cannot establish the correctness of the original clinical inputs or resampling.
+
+## Final historical replay acceptance (2026-12-21)
+
+The post-run gate validates the pinned historical Wave05/06 manifests, their output hashes, fixed risk sets, metric and contrast grids, arithmetic reconciliation, adjusted intervals and reference scores. It optionally verifies private input/source hashes and prior archives. Run it against the original archived directories and the NEW replay directories from the authorized local environment, never against the clinical database itself.
+
+```console
+python -B tools/audit_wave_replay.py --project PRIVATE_PROJECT --reference05 ORIGINAL_WAVE05 --reference06 ORIGINAL_WAVE06 --replay05 NEW_WAVE05 --replay06 NEW_WAVE06
+python -B tools/test_wave_replay_gate.py --reference05 ORIGINAL_WAVE05 --reference06 ORIGINAL_WAVE06
+```
+
+Exit 0 for byte-identical aggregate outputs (or historical-only audit if replay arguments omitted), 2 for validated but differing aggregate outputs requiring review, and 1 for an integrity failure. Neither an exit 0 nor a clinical runner's exit 0 alone certifies independent external validation, dataset identity, or readiness for submission. The Wave06 replay intentionally uses the ORIGINAL pinned Wave05 as its prior, not the newly generated Wave05. Keep the archived runners, protocols and inputs unchanged.
+
+See [acceptance scope and status](docs/POSTRUN_ACCEPTANCE_20261221.md). Do not publish private run directories, derived patient rows, fitted objects, certificates or the reference PDF bundle.
