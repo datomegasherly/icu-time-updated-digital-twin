@@ -1,43 +1,50 @@
-# A Time-Updated ICU Digital Twin for Mortality Prediction — Research Reproducibility Code
+# Temporal State–Model Compatibility in ICU Mortality Prediction
 
-**Status:** public research code release candidate; the archive passed integrity and synthetic smoke tests, but complete end-to-end replication on an independent environment has not been established. No clinical use is intended.
+Research software accompanying the manuscript by Majid Salehi and M. J. Tarokh.
 
-This repository collects the actual Python analysis scripts and mapping configurations used in the retrospective, landmark-based ICU risk forecasting project. It is for reproducing the published analysis **only on datasets separately acquired through authorized PhysioNet access**. No patient records or fitted models are included. The code is not a clinical decision-support tool.
+The study asks whether refreshing a patient's measurements changes discrimination differently for models trained on early and updated histories. The matched experiment trains two logistic regression pipelines on the same hour-24 development stays and ICU mortality labels. Each receives both hour-6 and hour-24 histories at evaluation. The fixed outcome is ICU death in (24, 48] hours.
 
-## Study and methods
-- MIMIC-IV development and held-out internal evaluation; exploratory eICU-CRD transfer assessment.
-- Landmark hours: **6, 12, 18, 24**; rolling **(t, t + 24 h]** ICU mortality as implemented.
-- Three arms: vital signs, laboratory, integrated. Each fixed logistic regression is trained once on six-hour MIMIC data and reused at later landmarks.
-- Two laboratory clocks: specimen/measurement timestamp and conservative stored/revised-result proxy. Their MIMIC model fits are **separate**, so timing comparisons are descriptive.
-- eICU data informed **post-hoc** feature selection; external results are exploratory, not independent confirmatory validation.
-- Patient-cluster bootstrap quantifies uncertainty in **aggregate** model comparison, not individual risk intervals.
+MIMIC-IV supplies development and internal evaluation data. Earlier eICU-CRD inspection influenced feature selection, so cross-database results are exploratory. No SICdb or HiRID results are included. This retrospective predictive digital twin surrogate has no validated clinical use.
 
-## Repository contents
-- `scripts/`: original analysis and audit scripts; mapped config files kept alongside the scripts because their Python imports use same-directory modules.
-- `docs/PIPELINE.md`: execution instructions and prerequisites. Not all historical exploratory stages need to be repeated to reproduce the locked primary comparisons.
-- `docs/DATA_ACCESS.md`: PhysioNet access conditions and citation guidance.
-- `release_manifest.json`: SHA256 of every preserved original script/config and the seven Stage8F source fingerprints.
-- `tools/verify_release.py`: standard-library-only release integrity, secrets and forbidden-file checker.
-- `tools/smoke_test.py`: source syntax checks and synthetic tests where dependencies are available.
-- `requirements.txt`: dependency names only; *exact old versions must be captured separately by the authors*.
-- `requirements-smoke-tested-windows.txt`: pinned package versions **observed on the authors' Windows/Python 3.14 machine during the Nov 2026 static/synthetic test**; not claimed to be the original analytical environment.
-- `docs/SMOKE_TEST_2026-11-23_FA.md`: author-supplied test log summary and remaining publication gates.
+## Run the public checks
 
-## Quick check (PowerShell, Windows)
-```powershell
-python .\tools\verify_release.py
-python -m pip install -r .\requirements.txt
-python .\tools\smoke_test.py
-python -m pip freeze > .\environment_authors.txt
+From the repository root, use a fresh Python 3.12 environment. The integrity check uses the standard library. The remaining commands exercise synthetic fixtures only.
+
+```console
+python -B tools/verify_release.py
+python -m pip install -r requirements-synthetic.txt
+python -B tools/smoke_test.py
+python -B tools/test_temporal.py
+python -B tools/test_statistical.py
 ```
 
-For actual patient-data analysis, use a **separate private working copy**, pointing CLI arguments to datasets only accessible to authorized users. Do **not** commit outputs or the 7.3 GB derived DuckDB. Consult the step-by-step commands in `docs/PIPELINE.md`.
+The synthetic environment records the direct packages tested on Linux. For other platforms use [requirements.txt](requirements.txt) in a separate environment if the CPU-only XGBoost wheel is unavailable. The historical Windows smoke-test file covers the earlier code only. The archived analysis enforces its own package and input fingerprints.
 
-## Important publication prerequisites
-1. The repository owner selected the MIT License when creating the GitHub repository. Preserve the existing root `LICENSE` file in GitHub; this upload bundle intentionally does not overwrite or duplicate it. Verify that all code authors and rights holders approve publication.
-2. Run `verify_release.py` and `smoke_test.py` in the authors' actual execution environment; compare outputs with locked results.
-3. Confirm actual local MIMIC/eICU release numbers and document setup, dependency versions and acquisition access rights.
-4. The owner reports the GitHub repository is public at https://github.com/datomegasherly/icu-time-updated-digital-twin. Confirm online that these extracted files appear individually (rather than only a ZIP file). After author review, create a versioned release and optionally archive it in Zenodo; add a verified release tag or DOI to the paper when available.
-5. Resolve the discrepancy in future Stage8F endpoint-window documentation with a versioned amendment, *without retroactively editing the archived analyses*.
+## Navigate the analysis
 
-**No restricted patient data may be uploaded to this public repository.** See `docs/DATA_ACCESS.md`.
+| Manuscript component | Source |
+| --- | --- |
+| Cohort, harmonization, rolling landmarks and timing sensitivity | [Historical pipeline](docs/PIPELINE.md) and [scripts](scripts/) |
+| Model benchmarks, calibration, refits and APACHE comparisons | [Wave02–04](extensions/temporal_compatibility/) |
+| Cumulative history, modality refresh and original refit, Table X | [Wave05](extensions/temporal_compatibility/run_jkms_wave05.py) |
+| Equal windows, count matching and matched training, Tables XI–XII | [Wave06](extensions/temporal_compatibility/run_jkms_wave06.py) |
+
+The rolling endpoint uses (t, t + 24 h]. The older Stage 8F plan used a different boundary convention. See [pipeline notes](docs/PIPELINE.md). The matched windows use later coverage and cannot serve as prospective hour-6 forecasts.
+
+## Data and replication limits
+
+See [access requirements](docs/DATA_ACCESS.md) and [extension instructions](extensions/temporal_compatibility/README.md). Clinical replay requires credentialed data, private historical outputs and the accepted execution environment. Source files alone cannot reconstruct the archived runs. The synthetic checks exercise code paths without validating clinical estimates. Earlier Stage 7 comparisons showed numerical drift across runs.
+
+Keep patient records, derived rows, scores, fitted models, private archives and credentials outside the repository. The [MIT license](LICENSE) covers software. Dataset agreements govern access to source records. Cite the software using [CITATION.cff](CITATION.cff) and cite the data sources separately. Dated status notes refer to earlier releases.
+
+## Statistical regression checks
+
+The statistical test compares weighted scores with scikit-learn on explicitly repeated observations. For the two training-state analyses it independently evaluates AUROC by counting positive–negative pairs, then resamples synthetic patient clusters 1,000 times using the archived ordering and seeds. It checks ordinary and adjusted bounds and deterministic replay.
+
+The archived Wave05 validator accepts reversed adjusted bounds. The public tests apply an additional check without changing the locked runners. After a private run, apply this extra check to the two aggregate output directories before interpreting results.
+
+```console
+python -B tools/check_intervals.py PRIVATE_WAVE05_OUT PRIVATE_WAVE06_OUT
+```
+
+The check covers counts, duplicate keys, finite estimates, ordered bounds and containment of the AUROC estimate within its adjusted interval. It cannot establish the correctness of the original clinical inputs or resampling.

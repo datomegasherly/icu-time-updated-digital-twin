@@ -1,10 +1,5 @@
-# Code availability wording
+# Software availability
 
-Public repository reported by owner (confirm that all extracted source files, rather than only a ZIP, are online before using this statement):
-https://github.com/datomegasherly/icu-time-updated-digital-twin
+The [project repository](https://github.com/datomegasherly/icu-time-updated-digital-twin) contains historical source in scripts/ and the fixed-target extensions in extensions/temporal_compatibility/ in this revision. Cite a verified public commit containing both directories. An earlier archived release may cover only the historical pipeline.
 
-## Suggested statement after online file verification
-
-> Code for the reported cohort construction, time-aware feature processing, fixed-model landmark evaluation, and aggregate sensitivity analyses is publicly available at https://github.com/datomegasherly/icu-time-updated-digital-twin under the MIT License. Access to MIMIC-IV and eICU-CRD patient-level data remains subject to the respective PhysioNet credentialing and data-use requirements. No source or patient-level derived records are redistributed in the repository.
-
-Only mention a Zenodo DOI or GitHub version tag once that release actually exists. Avoid claiming a fully independently replicated pipeline: existing tests cover source integrity and synthetic smoke tests only. The repository's MIT license does not apply to restricted patient data.
+Public checks use synthetic inputs. Full replay requires separately authorized access to MIMIC-IV and eICU-CRD, exact historical reference files and matching package versions. Restricted data and private run archives are excluded.

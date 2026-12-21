@@ -59,3 +59,7 @@ For the aggregate-only scientific cross-stage gate, point `icu_stage8e_scientifi
 - The 8F future validation lock used a different conceptual boundary statement in some older documentation; the executed Stage 7C/8C/8D analyses use **(t,t+24h]**. Resolve prospectively with versioned protocol amendment.
 - For MIMIC laboratory availability the proxy is `labevents.storetime`; for eICU it is `labresultrevisedoffset`, *not* verified first clinical visibility.
 - Do not publicly commit the generated outputs unless each release file has separately passed disclosure review.
+
+## Fixed-target extensions
+
+See [Wave02–06 execution notes](../extensions/temporal_compatibility/README.md). Wave05 uses three contrast families per cohort. Wave06 uses two per cohort. Multiplicity adjustments apply separately within each wave to AUROC. The public synthetic test uses short bootstrap runs solely to exercise the implementation. Clinical analyses used 1,000 extension draws. Run the synthetic test from the repository root with python -B tools/test_temporal.py.

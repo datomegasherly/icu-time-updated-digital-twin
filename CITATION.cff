@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying manuscript and the required MIMIC-IV/eICU data publications."
-title: "Time-Updated ICU Digital Twin for Mortality Prediction: Reproducibility Code"
+title: "Temporal State–Model Compatibility in ICU Mortality Prediction"
 type: software
 authors:
   - family-names: Salehi
@@ -9,3 +9,4 @@ authors:
   - family-names: Tarokh
     given-names: "M. J."
     orcid: "https://orcid.org/0000-0002-5904-7722"
+repository-code: "https://github.com/datomegasherly/icu-time-updated-digital-twin"

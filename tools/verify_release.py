@@ -11,14 +11,23 @@ prohibited_suffix={'.csv','.tsv','.parquet','.arrow','.feather','.duckdb','.db',
 prohibited_names={'.env','credentials.json','service-account.json','secrets.json'}
 errors=[]
 
-actual={f.relative_to(root).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in (root/'scripts').rglob('*') if f.is_file()}
+actual={f.relative_to(root).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for folder in ('scripts','extensions') for f in (root/folder).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
 for name,sha in expected.items():
     if actual.get(name)!=sha:errors.append('SOURCE_HASH_MISMATCH:'+name)
 for name in actual:
     if name not in expected:errors.append('UNEXPECTED_SOURCE_FILE:'+name)
 
 for p in root.rglob('*'):
+    if p.relative_to(root).parts[0] == '.git':
+        continue
+    if p.is_symlink():
+        errors.append('SYMLINK:'+str(p.relative_to(root)))
+        continue
     if not p.is_file():continue
+    if '__pycache__' in p.parts and p.suffix == '.pyc':
+        continue
+    if p.relative_to(root).as_posix() not in manifest['release_files']:
+        errors.append('UNLISTED_FILE:'+str(p.relative_to(root)))
     rel=p.relative_to(root).as_posix()
     if p.name.lower() in prohibited_names or p.suffix.lower() in prohibited_suffix:
         errors.append('FORBIDDEN_FILE:'+rel)
@@ -34,6 +43,9 @@ for p in root.rglob('*'):
                         r'(?i)sk-[A-Za-z0-9]{35,}']:
             if re.search(pattern,t):errors.append('SECRET_LIKE_STRING:'+rel)
 
+for name in manifest['release_files']:
+    if not (root/name).is_file():
+        errors.append('MISSING_FILE:'+name)
 source_keys=manifest['stage8f_locked_source_files']
 for row in source_keys:
     name='scripts/'+row['file']
