@@ -1,4 +1,4 @@
-# Temporal State–Model Compatibility in ICU Mortality Prediction
+# Temporal Compatibility for ICU Mortality Prediction: A Digital Twin Surrogate
 
 Research software accompanying the manuscript by Majid Salehi and M. J. Tarokh.
 
@@ -28,6 +28,7 @@ The synthetic environment records the direct packages tested on Linux. For other
 | Model benchmarks, calibration, refits and APACHE comparisons | [Wave02–04](extensions/temporal_compatibility/) |
 | Cumulative history, modality refresh and original refit, Table X | [Wave05](extensions/temporal_compatibility/run_jkms_wave05.py) |
 | Equal windows, count matching and matched training, Tables XI–XII | [Wave06](extensions/temporal_compatibility/run_jkms_wave06.py) |
+| Focused timestamp-tie sensitivity (V8.1) | [Tie sensitivity](extensions/tie_sensitivity/icu_tie_sensitivity_v8_1.py) and [scope](docs/TIE_SENSITIVITY_V8_1.md) |
 
 The rolling endpoint uses (t, t + 24 h]. The older Stage 8F plan used a different boundary convention. See [pipeline notes](docs/PIPELINE.md). The matched windows use later coverage and cannot serve as prospective hour-6 forecasts.
 
@@ -35,7 +36,7 @@ The rolling endpoint uses (t, t + 24 h]. The older Stage 8F plan used a differen
 
 See [access requirements](docs/DATA_ACCESS.md) and [extension instructions](extensions/temporal_compatibility/README.md). Clinical replay requires credentialed data, private historical outputs and the accepted execution environment. Source files alone cannot reconstruct the archived runs. The synthetic checks exercise code paths without validating clinical estimates. Earlier Stage 7 comparisons showed numerical drift across runs.
 
-Keep patient records, derived rows, scores, fitted models, private archives and credentials outside the repository. The [MIT license](LICENSE) covers software. Dataset agreements govern access to source records. Cite the software using [CITATION.cff](CITATION.cff) and cite the data sources separately. Dated status notes refer to earlier releases.
+Keep patient records, derived rows, scores, fitted models, private archives and credentials outside the repository. The [MIT license](LICENSE) covers software. Dataset agreements govern access to source records. Cite the software using [CITATION.cff](CITATION.cff) and cite the data sources separately. Dated status notes refer to earlier releases; the [synchronization note](docs/TIE_SENSITIVITY_V8_1.md) records later audited evidence and supersedes earlier pending statuses without modifying historical analysis files.
 
 ## Statistical regression checks
 
@@ -60,4 +61,4 @@ python -B tools/test_wave_replay_gate.py --reference05 ORIGINAL_WAVE05 --referen
 
 Exit 0 for byte-identical aggregate outputs (or historical-only audit if replay arguments omitted), 2 for validated but differing aggregate outputs requiring review, and 1 for an integrity failure. Neither an exit 0 nor a clinical runner's exit 0 alone certifies independent external validation, dataset identity, or readiness for submission. The Wave06 replay intentionally uses the ORIGINAL pinned Wave05 as its prior, not the newly generated Wave05. Keep the archived runners, protocols and inputs unchanged.
 
-See [acceptance scope and status](docs/POSTRUN_ACCEPTANCE_20261221.md). Do not publish private run directories, derived patient rows, fitted objects, certificates or the reference PDF bundle.
+See the [historical acceptance note](docs/POSTRUN_ACCEPTANCE_20261221.md) and the [later synchronization note](docs/TIE_SENSITIVITY_V8_1.md). Do not publish private run directories, derived patient rows, fitted objects, certificates or the reference PDF bundle.

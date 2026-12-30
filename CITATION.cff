@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying manuscript and the required MIMIC-IV/eICU data publications."
-title: "Temporal State–Model Compatibility in ICU Mortality Prediction"
+title: "Temporal Compatibility for ICU Mortality Prediction: A Digital Twin Surrogate"
 type: software
 authors:
   - family-names: Salehi
